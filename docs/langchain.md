@@ -4,6 +4,17 @@ Use the `langchain-chordian-search-api` Python package to start and manage Chord
 
 This guide covers the package's current scope: starting, checking, extending, and stopping People & Companies Search workflows. It does not expose other Chordian Search modes such as Fast Search, Deep Browser Search, or scheduled searches.
 
+## How Chordian Search Works
+
+- **Natural-language briefs:** describe the companies or people you want in the `prompt`; the API starts a list-building workflow from that brief.
+- **Sourced results:** company and people results include their source so teams can inspect where information came from.
+- **Fast or deep:** `fast` uses web search only and is quicker and cheaper. `deep` adds a fuller crawl and enrichment for more thorough results at higher cost.
+- **Progressive discovery:** search can move from cached or known entities to web search, and use a live cloud browser in deep or agentic modes.
+- **Enrichment waterfall:** for missing fields, the service can query external data providers in sequence and stop when one returns an answer.
+- **Similar-query caching:** Chordian's Search Query Pattern Index (SQPI) uses normalized query patterns and embeddings; repeat or similar searches can reuse cached results and skip some model/provider spend.
+
+Within this package, enrichment is available through the `deep` list-building mode. The separate per-cell `startSearchEnrichment` API endpoint is not exposed as a LangChain tool by this package.
+
 ## What You Need
 
 - Python 3.11 or newer.
@@ -116,6 +127,7 @@ Each tool supports synchronous and asynchronous LangChain invocation. Start and 
 ## Links
 
 - [Chordian Search API overview](https://docs.chordian.ai/search-api)
+- [Search concepts, modes, enrichment, and caching](https://docs.chordian.ai/search-api/concepts)
 - [Getting started](https://docs.chordian.ai/search-api/getting-started)
 - [Company search API reference](https://docs.chordian.ai/search-api/reference/people-and-company-engine-enrichment/startCompanySearch)
 - [LangChain package on PyPI](https://pypi.org/project/langchain-chordian-search-api/)
