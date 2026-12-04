@@ -16,6 +16,7 @@ dependencies = [
 ]
 
 [project.urls]
+Repository = "https://github.com/SitaChopra/langchain-chordian-search-api"
 Documentation = "https://docs.chordian.ai/search-api"
 
 [project.optional-dependencies]
