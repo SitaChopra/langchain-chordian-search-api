@@ -2,6 +2,8 @@
 
 `langchain-chordian-search-api` provides LangChain tools for Chordian's People & Companies Search API. It is separate from Chordian Knowledge Memory, which searches an organization's private knowledge rather than the external web.
 
+For installation and usage, see the [LangChain guide](docs/langchain.md).
+
 ## What it provides
 
 - `chordian_search_start` starts a company or people list-building workflow.
